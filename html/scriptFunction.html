@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        /*
+        함수(funtion) vs 메서드(method)
+        */
+       function test(x, y){
+        return x + y;
+       }
+       let result = test(10, 20);
+       console.log(`debug >>>> result ${result}`);
+
+       let btnHandler = function(){
+        console.log(`익명의 함수입니다.`);
+       }
+       console.log(`debug >>>> funtion type ${ typeof btnHandler}`);
+       btnHandler();
+
+       //es6 : arrow function
+       let arrowFunc = () =>{
+            console.log(`화살표 함수 호출!!`);
+       };
+       arrowFunc();
+
+       let obj = {
+        name : "yusung",
+        study : function(){
+            return ["html", "css", "script"];
+        }
+       };
+       let ary = obj.study;
+       console.log(`debug >>>> ary` ,ary);
+
+       console.log(`debug >>>> 배열변수와 함께 사용되는 함수와 람다식`);
+       const ages = [20, 21, 22, 23, 24, 30];
+
+       const newAges = ages.map(age => age * 2);
+       console.log(`debug >>>> newAges`, newAges);
+
+       const evenAges = ages.filter(age => age % 2 === 0);
+       console.log(`debug >>>> evenAges`, evenAges);
+
+       const userAry = [
+            { email : "naver.com" , nickName : "IronMan"},
+            { email : "google.com", nickName : "Bob"},
+            { email : "daum.com"  , nickName : "Alice"}
+       ]
+
+       const newUserAry = userAry.reduce((acc,user) => {
+            acc[user.email] = user.nickName;
+            return acc;
+       },{});
+       console.log(`debug >>>> newUserAry`, newUserAry);
+    </script>
+</body>
+</html>
