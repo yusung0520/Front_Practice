@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>상품 목록</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="../css/axios.css" rel="stylesheet">
+</head>
+
+<body>
+    <h1>상품 목록</h1>
+
+    <div class="container"></div>
+
+    <script>
+        let products = [];
+
+        const loadData = async () => {
+            await axios.get('https://fakestoreapi.com/products')
+                .then(response => {
+                    console.log('debug >>>> response', response);
+                    console.log('debug >>>> data', response.data);
+
+                    products = response.data;
+                })
+                .catch(error => {
+                    console.log(`debug >>>> error ${error}`);
+                })
+                .finally(() => {
+                    console.log('debug >>>> request completed');
+                });
+        };
+
+        // image (사이즈 조절), title, price 가져오기 실습
+        const makeProduct = () => {
+            const container = document.querySelector('.container');
+
+            container.innerHTML = '';
+
+            products.forEach((product, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const image = document.createElement('img');
+                image.className = 'product-image';
+                image.src = product.image;
+                image.alt = product.title;
+
+                const title = document.createElement('h3');
+                title.textContent = product.title;
+
+                const price = document.createElement('p');
+                price.textContent = `$${product.price}`;
+
+                 const delBtn = document.createElement('button');
+                 delBtn.className = 'btn';
+                 delBtn.textContent = '삭제';
+
+                 delBtn.onclick = (e) => {
+                    window.alert(`button click`);
+                    products.splice(idx, 1);
+                    makeProduct();
+                };
+
+                card.appendChild(image);
+                card.appendChild(title);
+                card.appendChild(price);
+                card.appendChild(delBtn);
+
+                container.appendChild(card);
+            });
+        };
+
+        const init = async () => {
+            await loadData();
+            makeProduct();
+        };
+
+        init();
+    </script>
+</body>
+
+</html>

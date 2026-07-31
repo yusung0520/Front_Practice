@@ -30,6 +30,11 @@
                 .catch(error => {
                     console.log(`debug >>>> error ${error}`);
                 });
+            makeCard();
+        };
+
+        const makeCard = (e) => {
+            container.innerHTML = '';
             ary.forEach((object, idx) => {
                 const card = document.createElement('div');
                 card.className = 'card';
@@ -41,16 +46,31 @@
                 const phone = document.createElement('p');
                 phone.textContent = object.phone;
 
+                //버튼 추가
+                const delBtn = document.createElement('button');
+                delBtn.className = 'btn';
+                delBtn.textContent = '삭제';
+
+                delBtn.onclick = (e) => {
+                    window.alert(`button click`);
+                    ary.splice(idx, 1);
+                    makeCard();
+                };
+
                 card.appendChild(name);
                 card.appendChild(major);
                 card.appendChild(phone);
+                card.appendChild(delBtn);
 
                 container.appendChild(card);
-                //    });
 
             });
         };
-        loadData();
+        const init = async () => {
+            await loadData();
+            makeCard();
+        };
+        init();
     </script>
 </body>
 
