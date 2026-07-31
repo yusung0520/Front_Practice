@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link href="../css/create.css" rel="stylesheet">
+</head>
+
+<body>
+    <h2>사용자 목록</h2>
+
+    <div class="container" id="container"></div>
+
+    <script>
+        const loadData = async () => {
+            /*
+            -서버통신을 통해서 전달 받은 데이터를 배열 변수 담았다라고 가정
+            */
+            ary = [];
+
+            await fetch('../server/users.json')
+                .then(response => response.json())
+                .then(data => {
+                    console.log(`debug >>>> data `, data);
+                    ary = data;
+                })
+                .catch(error => {
+                    console.log(`debug >>>> error ${error}`);
+                });
+            ary.forEach((object, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const name = document.createElement('h3');
+                name.textContent = object.name;
+                const major = document.createElement('p');
+                major.textContent = object.major;
+                const phone = document.createElement('p');
+                phone.textContent = object.phone;
+
+                card.appendChild(name);
+                card.appendChild(major);
+                card.appendChild(phone);
+
+                container.appendChild(card);
+                //    });
+
+            });
+        };
+        loadData();
+    </script>
+</body>
+
+</html>
