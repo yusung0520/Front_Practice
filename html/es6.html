@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //Spread Operator
+        //객체 또는 배열값을 다른 객체, 배열로 복제하거나 옮길 때 사용하는 연산자
+        // ... => 이게 연산자
+        let objOriginal = {
+            a: 10,
+            b: 20
+        };
+
+        let objNew = objOriginal;
+
+        // console.log(`debug === `, objNew === objOriginal);
+
+        // objNew.a = 20;
+
+        // console.log(`debug objNew `, objNew);
+        // console.log(`debug objOriginal `, objOriginal);
+
+        console.log(`spread operator`);
+
+        objNew = { ...objOriginal }; // 배열도 복제 가능, 복제라는 단어가 중요
+
+        objNew.a = 20;
+
+        console.log(`debug objNew `, objNew);
+        console.log(`debug objOriginal `, objOriginal); 
+        
+        
+        //리액트에서는 function을 component라고 함
+
+
+        // 구조분해(destructuring)
+        // props (react가 가지고 있는 내장객체)
+        // let {a, b} = objOriginal; 이런식으로 편하게 받아 올 수 있음
+
+        // Optional Chaning
+        // 객체속성값의 유효성을 체크
+        // ?.
+        /* const user = {
+                name : {
+                    first : 'lim',
+                    last : 'js'
+                },
+                address : {
+                    city : 'seoul',
+                    postcode : '123456'
+                }
+            }
+        */
+
+        // const postcode = user.address && user.address.postcode; 이걸 아래 처럼 표시 가능
+        // const postcode = user.address?.postcode;
+
+        // 널 병합 연산사(??)
+        //const city = user.address?.city ?? 'busan';
+
+        // 
+    </script>
+</body>
+
+</html>

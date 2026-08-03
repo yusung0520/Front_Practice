@@ -24,7 +24,7 @@ body {
     font-size: 14px;
 }
 
-/* <------card style------>*/
+/* <------card style------> */
 
 .card-container {
     display: grid;
@@ -93,7 +93,7 @@ body {
     color: orange;
 }
 
-/* <------skeleton style------>*/
+/* <------skeleton style------> */
 
 .skeleton-card {
     background: white;
@@ -130,7 +130,7 @@ body {
     width: 100%;
 }
 
-/* shimmer animation => 그라데이션이라고 생각하면됨, 반짝반짝 거리는 배경 설정*/
+/* shimmer animation => 그라데이션이라고 생각하면됨, 반짝반짝 거리는 배경 설정 */
 
 .skeleton-img, .skeleton-line {
     background: linear-gradient(
